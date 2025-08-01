@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Dome ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffeef2;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .pantalla {
+      display: none;
+      max-width: 90%;
+    }
+
+    .visible {
+      display: block;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin-top: 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #ff80ab;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff4081;
+    }
+
+    p {
+      font-size: 1.2em;
+    }
+
+    .corazon {
+      position: fixed;
+      top: -50px;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: caer 5s linear infinite;
+    }
+
+    @keyframes caer {
+      0% {transform: translateY(0) translateX(0); opacity: 1;}
+      100% {transform: translateY(100vh) translateX(20px); opacity: 0;}
+    }
+
+    #inicio {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de inicio con botón -->
+  <div id="inicio">
+    <h2>Hola Dome ❤️</h2>
+    <button onclick="iniciar()">Empezar 💖</button>
+  </div>
+
+  <!-- Audio oculto al principio -->
+  <audio id="musica" src="musica.mp3" loop></audio>
+
+  <!-- Pantallas del mensaje -->
+  <div id="pantalla1" class="pantalla">
+    <p>Durante todo este tiempo que estuvimos hablando y conociéndonos, te volviste alguien muy importante para mí. Eres una persona grandiosa, hermosa, inteligente, tienes una voz que encanta a cualquiera, es decir, que eres perfecta y mi corazón te ama demasiado, Dome❤️. Desde que llegaste a mi vida, cada día tiene más color y sentido. Me fui enamorando de ti sin darme cuenta, con cada palabra, cada risa. Eres ese tipo de persona que no se encuentra dos veces, alguien que simplemente llega y se vuelve inolvidable. No me canso de decirlo: ¡qué suerte tengo de haberte conocido! Cuando hablo contigo, el tiempo se pasa volando, y cuando no estás, simplemente te extraño. Tienes una forma tan única de ser, tan auténtica, tan tú... que es imposible no admirarte. Quisiera que supieras lo feliz que me haces, lo importante que te has vuelto, y lo mucho que deseo seguir conociéndote, cuidarte, apoyarte y hacerte sonreír todos los días.</p>
+    <button onclick="mostrarPantalla('pantalla2')">Continuar</button>
+  </div>
+
+  <div id="pantalla2" class="pantalla">
+    <p>Vi y escuché rumores por ahí que hoy es el día de la novia y...</p>
+    <button onclick="mostrarPantalla('pantalla3')">Continuar</button>
+  </div>
+
+  <div id="pantalla3" class="pantalla">
+    <p>Me preguntaba si querías ser mi novia. ¿Quieres ser mi novia? 🫣</p>
+    <button onclick="mostrarPantalla('respuestaSi')">Sí</button>
+    <button onclick="mostrarPantalla('respuestaNo')">No</button>
+  </div>
+
+  <div id="respuestaSi" class="pantalla">
+    <p>¡Siii! ¡Estoy tan feliz! ¡Te amo mucho, mi princesa hermosa! 💕</p>
+  </div>
+
+  <div id="respuestaNo" class="pantalla">
+    <p>¿Por qué no? 😞 Inténtalo de nuevo 😉</p>
+    <button onclick="mostrarPantalla('pantalla3')">Volver a intentar</button>
+  </div>
+
+  <script>
+    function iniciar() {
+      document.getElementById('musica').play();
+      document.getElementById('inicio').style.display = 'none';
+      document.getElementById('pantalla1').classList.add('visible');
+    }
+
+    function mostrarPantalla(id) {
+      const pantallas = document.querySelectorAll('.pantalla');
+      pantallas.forEach(p => p.classList.remove('visible'));
+      document.getElementById(id).classList.add('visible');
+    }
+
+    function crearCorazones() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon');
+      corazon.innerText = '❤️';
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 5000);
+    }
+    setInterval(crearCorazones, 400);
+  </script>
+
+</body>
+</html>
